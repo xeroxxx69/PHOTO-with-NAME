@@ -31,7 +31,7 @@
       .replace(/[\r\n\t]+/g, " ")
       .replace(/ {2,}/g, " ")
       .trim();
-    return cleaned.length > 0 ? cleaned.slice(0, 120) : "ANKAN";
+    return cleaned.length > 0 ? cleaned.slice(0, 120) : "TEXT";
   }
 
   /**
@@ -216,7 +216,7 @@
     const { cellW, cellH, drawFontSize, offsetX, offsetY } = layout;
     const phrase = sanitizePhrase(settings.text);
     const phraseChars = Array.from(phrase).filter((c) => c !== " ");
-    const scramblePool = phraseChars.length ? phraseChars : ["A", "N", "K", "A", "N"];
+    const scramblePool = phraseChars.length ? phraseChars : ["T", "E", "X", "T"];
     const bgHex = settings.bgColor || (theme === "paper" ? "#f2f2f2" : "#050506");
     const bgIsLight = getColorLuminance(bgHex) > 0.52;
 

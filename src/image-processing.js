@@ -24,7 +24,7 @@
 
   function measureFontMetrics(fontFamily, fontSize) {
     measureCtx.font = `600 ${fontSize}px ${fontFamily}`;
-    const sample = "ANKANMW";
+    const sample = "TEXTHMW";
     const width = measureCtx.measureText(sample).width || fontSize * 0.6 * sample.length;
     return {
       charRatio: clamp(width / (sample.length * fontSize), 0.45, 0.85)

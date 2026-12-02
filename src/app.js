@@ -10,7 +10,7 @@
 
   const MAX_FILE_BYTES = 25 * 1024 * 1024;
   const DEFAULT_SETTINGS = {
-    text: "ANKAN",
+    text: "TEXT",
     fontFamily: "'Courier New', ui-monospace, Menlo, monospace",
     fontSize: 7.5,
     letterSpacing: 0.04,
@@ -122,6 +122,7 @@
   }
 
   function syncSettingsUI() {
+    if (welcomeName && document.activeElement !== welcomeName) welcomeName.value = settings.text;
     if (settingEls.text) settingEls.text.value = settings.text;
     if (liveNameInput && document.activeElement !== liveNameInput) liveNameInput.value = settings.text;
     if (settingEls.fontFamily) settingEls.fontFamily.value = settings.fontFamily;

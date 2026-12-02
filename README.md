@@ -41,7 +41,7 @@
    Click **SELECT A PHOTOGRAPH** to browse your device, or drag and drop any JPG, PNG, WebP, GIF, BMP, or AVIF image (up to 25 MB) anywhere onto the screen.
 
 3. **Enter a name, nickname, or custom phrase**  
-   Type your text (for example, `ANKAN` or `ANKAN GHOSH`) into the **NAME OR CUSTOM TEXT** field before uploading—or leave it blank to start with the default `ANKAN` text and edit it live afterward using the **NAME** button (`N`).
+   The **NAME OR CUSTOM TEXT** field defaults to `TEXT`. Leave `TEXT` as-is to generate an initial portrait with `TEXT`, or replace it with your own name, nickname, or custom phrase (for example, `ALEX` or `HELLO WORLD`). You can also edit the text live at any time using the **NAME** button (`N`).
 
 4. **Generate the text portrait**  
    As soon as the photograph loads, the welcome overlay closes and the canvas opens in a close-up cinematic zoom. Scattered letters from your text fly into alignment, revealing the portrait built from repeating rows of your name.
