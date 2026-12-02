@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050506" />
+  <meta name="description" content="PHOTO-with-NAME: Transform any photograph into a living portrait constructed entirely from your own name or custom text. Processed locally in your browser." />
+  <meta property="og:title" content="PHOTO-with-NAME — Living Name Portrait" />
+  <meta property="og:description" content="YOUR PHOTO. YOUR NAME. ONE LIVING PORTRAIT. Processed 100% locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xeroxxx69.github.io/PHOTO-with-NAME/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050506'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23d8ff55' font-family='monospace' font-size='22' font-weight='bold'%3EP/N%3C/text%3E%3C/svg%3E" />
+  <title>PHOTO-with-NAME — Living Name Portrait</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait constructed from repeating words of your name or custom text"></canvas>
+
+  <main id="welcome">
+    <div class="intro-mark" aria-hidden="true">[ P / N ]</div>
+    <p class="eyebrow">A LIVING TYPOGRAPHIC PORTRAIT</p>
+    <h1>PHOTO<span>-with-</span>NAME</h1>
+    <p class="tagline">YOUR PHOTO. YOUR NAME. ONE LIVING PORTRAIT.</p>
+    <p class="lede">
+      Your photograph, reconstructed word by word from your own name.<br />
+      Shaped by light, shadow, and living motion.
+    </p>
+
+    <div class="welcome-form">
+      <label class="field-label" for="welcome-name">NAME OR CUSTOM TEXT</label>
+      <input
+        id="welcome-name"
+        class="text-input"
+        type="text"
+        maxlength="120"
+        placeholder="ANKAN"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Enter a name or custom text for the portrait"
+      />
+
+      <label class="button" for="picker">SELECT A PHOTOGRAPH <span aria-hidden="true">↗</span>
+        <input id="picker" type="file" accept="image/*" hidden />
+      </label>
+    </div>
+
+    <p class="drop-note">OR DROP AN IMAGE ANYWHERE ON THIS SCREEN</p>
+
+    <div class="feature-line">
+      <span>WORD-BUILT PORTRAIT</span><i></i><span>EYE TRACKING &amp; BLINK</span><i></i><span>LOCAL PROCESSING</span>
+    </div>
+
+    <p class="privacy-note">100% LOCAL IN YOUR BROWSER. NO PHOTOGRAPHS ARE UPLOADED OR STORED.</p>
+    <a class="repo-link" href="https://github.com/xeroxxx69/PHOTO-with-NAME" target="_blank" rel="noopener noreferrer">GITHUB / XEROXXX69</a>
+
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="name-popover" class="floating-panel" role="dialog" aria-label="Edit portrait name" hidden>
+    <label class="panel-label" for="live-name-input">PORTRAIT TEXT</label>
+    <div class="name-row">
+      <input
+        id="live-name-input"
+        class="text-input compact"
+        type="text"
+        maxlength="120"
+        placeholder="ANKAN"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" id="name-done" class="mini-btn accent">DONE</button>
+    </div>
+  </div>
+
+  <aside id="settings-panel" class="floating-panel" aria-label="Rendering settings" hidden>
+    <div class="panel-head">
+      <span>TYPOGRAPHY &amp; RENDER</span>
+      <div class="panel-head-actions">
+        <button type="button" id="settings-reset" class="mini-btn">RESET</button>
+        <button type="button" id="settings-close" class="mini-btn">CLOSE</button>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <label class="setting-row full">
+        <span>NAME / PHRASE</span>
+        <input id="set-text" class="text-input compact" type="text" maxlength="120" placeholder="ANKAN" autocomplete="off" spellcheck="false" />
+      </label>
+
+      <label class="setting-row full">
+        <span>FONT FAMILY</span>
+        <select id="set-font" class="select-input">
+          <option value="'Courier New', ui-monospace, Menlo, monospace">Courier New (Mono)</option>
+          <option value="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">System Monospace</option>
+          <option value="'Lucida Console', Monaco, monospace">Lucida / Monaco</option>
+          <option value="Georgia, 'Times New Roman', serif">Georgia (Editorial Serif)</option>
+          <option value="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">Clean Sans-Serif</option>
+        </select>
+      </label>
+
+      <label class="setting-row">
+        <span>FONT SIZE <em id="val-font-size">7.5px</em></span>
+        <input id="set-font-size" type="range" min="5" max="22" step="0.5" value="7.5" />
+      </label>
+
+      <label class="setting-row">
+        <span>TEXT DENSITY <em id="val-density">1.05x</em></span>
+        <input id="set-density" type="range" min="0.6" max="1.6" step="0.05" value="1.05" />
+      </label>
+
+      <label class="setting-row">
+        <span>LETTER SPACING <em id="val-letter-spacing">0.04em</em></span>
+        <input id="set-letter-spacing" type="range" min="-0.04" max="0.4" step="0.02" value="0.04" />
+      </label>
+
+      <label class="setting-row">
+        <span>WORD SPACING <em id="val-word-spacing">1.00x</em></span>
+        <input id="set-word-spacing" type="range" min="0.5" max="4" step="0.25" value="1" />
+      </label>
+
+      <label class="setting-row">
+        <span>PORTRAIT SCALE <em id="val-scale">1.00x</em></span>
+        <input id="set-scale" type="range" min="0.65" max="1.35" step="0.05" value="1" />
+      </label>
+
+      <label class="setting-row">
+        <span>TEXT OPACITY <em id="val-opacity">1.00</em></span>
+        <input id="set-opacity" type="range" min="0.2" max="1" step="0.05" value="1" />
+      </label>
+
+      <label class="setting-row">
+        <span>BRIGHTNESS <em id="val-brightness">0.00</em></span>
+        <input id="set-brightness" type="range" min="-0.4" max="0.4" step="0.02" value="0" />
+      </label>
+
+      <label class="setting-row">
+        <span>CONTRAST <em id="val-contrast">1.05</em></span>
+        <input id="set-contrast" type="range" min="0.6" max="1.8" step="0.05" value="1.05" />
+      </label>
+
+      <div class="setting-row full">
+        <span>COLOR MODE</span>
+        <div class="segmented" role="group" aria-label="Color mode">
+          <button type="button" data-color-mode="photo" aria-pressed="true">PHOTO</button>
+          <button type="button" data-color-mode="tint" aria-pressed="false">TINT</button>
+          <button type="button" data-color-mode="ink" aria-pressed="false">SOLID INK</button>
+        </div>
+      </div>
+
+      <label class="setting-row color-row">
+        <span>TEXT COLOR</span>
+        <input id="set-text-color" type="color" value="#ededeb" />
+      </label>
+
+      <label class="setting-row color-row">
+        <span>BACKGROUND</span>
+        <input id="set-bg-color" type="color" value="#050506" />
+      </label>
+    </div>
+  </aside>
+
+  <nav id="controls" aria-label="Portrait controls" hidden>
+    <button type="button" data-action="open" title="Load a new photograph (O)">PHOTO</button>
+    <button type="button" data-action="name" title="Edit portrait text (N)">NAME</button>
+    <button type="button" data-action="calibrate" title="Calibrate eyes and chin (C)">CALIBRATE</button>
+    <button type="button" data-action="theme" title="Toggle dark / paper theme (T)">THEME</button>
+    <button type="button" data-action="replay" title="Replay reveal (R)">REPLAY</button>
+    <button type="button" data-action="debug" title="Toggle debug overlay (D)">DEBUG</button>
+    <button type="button" data-action="settings" title="Rendering settings (G)">SETTINGS</button>
+    <button type="button" data-action="save" title="Save portrait as PNG (S)">SAVE</button>
+  </nav>
+
+  <div class="brand-tag" aria-hidden="true">PHOTO-with-NAME <span>///</span> LIVE RENDER</div>
+
+  <script defer src="./src/image-processing.js"></script>
+  <script defer src="./src/name-engine.js"></script>
+  <script defer src="./src/eye-blink.js"></script>
+  <script defer src="./src/cursor-fx.js"></script>
+  <script defer src="./src/animation.js"></script>
+  <script defer src="./src/app.js"></script>
+</body>
+</html>
